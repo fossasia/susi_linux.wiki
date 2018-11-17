@@ -1,0 +1,18 @@
+## 1. Install software
+
+- The RPi should be flashed with Raspbian Lite. The ReSpeaker driver must not be installed.
+- Install `apt-cacher-ng` (with `apt`). This is to cache _deb_ packages, help reduce build time.
+- Install `buildkite-agent`, following Buildkite [documentation](https://buildkite.com/docs/agent/v3/debian).
+
+## 2. Configuration
+- Let `apt-cacher-ng` start automatically on boot: `sudo systemctl enable apt-cacher-ng`
+- Set token for `buildkite-agent`, it can be grabbed [here](https://buildkite.com/organizations/fossasia/agents#setup-debian).
+- Generate SSH key for `buildkite-agent` user. Note that the home directory of this user is `/var/lib/buildkite-agent`.
+- Add SSH host for the hosting server (the server which the build script will upload image to), by adding these lines to `/var/lib/buildkite-agent/.ssh/config`
+
+```
+Host img-storage
+    User <remote_user>
+    Hostname <server_ip>
+```
+- Don't forget to let `buildkite-agent` start up automatically.
