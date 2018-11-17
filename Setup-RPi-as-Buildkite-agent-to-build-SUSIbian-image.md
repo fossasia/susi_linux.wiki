@@ -2,6 +2,7 @@
 
 - The RPi should be flashed with Raspbian Lite. The ReSpeaker driver must not be installed.
 - Install `apt-cacher-ng` (with `apt`). This is to cache _deb_ packages, help reduce build time.
+- Rename your RPi hostname (_/etc/hostname_, _/etc/hosts_) to not clash with the existing agents in https://buildkite.com/organizations/fossasia/agents.
 - Install `buildkite-agent`, following Buildkite [documentation](https://buildkite.com/docs/agent/v3/debian).
 
 ## 2. Configuration
