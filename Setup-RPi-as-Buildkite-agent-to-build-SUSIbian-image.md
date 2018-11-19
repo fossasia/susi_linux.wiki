@@ -4,6 +4,7 @@
 - Install `apt-cacher-ng` (with `apt`). This is to cache _deb_ packages, help reduce build time.
 - Rename your RPi hostname (_/etc/hostname_, _/etc/hosts_) to not clash with the existing agents in https://buildkite.com/organizations/fossasia/agents.
 - Install `buildkite-agent`, following Buildkite [documentation](https://buildkite.com/docs/agent/v3/debian).
+- Install some tools as listed in https://github.com/fossasia/pi-gen#dependencies
 
 ## 2. Configuration
 - Let `apt-cacher-ng` start automatically on boot: `sudo systemctl enable apt-cacher-ng`
