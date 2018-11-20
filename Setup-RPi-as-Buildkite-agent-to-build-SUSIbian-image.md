@@ -17,4 +17,10 @@ Host img-storage
     User <remote_user>
     Hostname <server_ip>
 ```
+- Make `buildkite-agent` user have `sudo` permission (`sudo adduser buildkite-agent sudo`) and not require password to execute `sudo`, by adding file _/etc/sudoers.d/buildkite-agent_ with this content:
+
+```
+buildkite-agent ALL=(ALL) NOPASSWD: ALL
+```
 - Don't forget to let `buildkite-agent` start up automatically.
+- Reboot RPI after finishing configuration.
